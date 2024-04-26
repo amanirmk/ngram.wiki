@@ -51,3 +51,5 @@ Returns a string of the form `<order>.<token1>.<token2>...<tokenN>` which can be
 > order: Optional[int], default=None
 
 The order to use. None will use the order of the N-gram.
+
+## Examples
