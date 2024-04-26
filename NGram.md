@@ -106,6 +106,10 @@ len(ngram)
 "today" in ngram
 >> True
 
-ngram[:2]
+prefix = ngram[:2]
+prefix
 >> ("how", "are")
+
+prefix < ngram  # ngram starts with prefix
+>> True
 ```
