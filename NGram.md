@@ -43,6 +43,7 @@ The order to use.
 
 Whether to include incomplete N-grams leading up to the order.
 
+
 ```
 to_query(order=None) -> str
 ```
