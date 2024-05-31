@@ -25,10 +25,14 @@ text() -> str
 ```
 Returns the (preprocessed) text.
 
+***
+
 ```
 tokens() -> Tuple[str, ...]
 ```
 Returns the tokens as a tuple.
+
+***
 
 ```
 subgrams(order, partial=False) -> List[NGram]
@@ -43,6 +47,7 @@ The order to use.
 
 Whether to include incomplete N-grams leading up to the order.
 
+***
 
 ```
 to_query(order=None) -> str
