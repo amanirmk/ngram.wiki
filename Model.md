@@ -30,18 +30,18 @@ Loads the entire model file into memory. This can take a while and use a lot of 
 ```
 save(model_file=None) -> None
 ```
-Saves the model in a json file.
+Saves the model in a json file. This method loads the full model into memory.
 
 > model_file: Union[str, Path], default=None
 
-The file to save the model to. If left empty, will save to the location provided at model initialization.
+The file to save the model to. If left empty, will save to the location provided at model initialization. 
 
 ***
 
 ```
 read_from(location, orders=None, include_sentence_boundaries=False, disable_tqdm=True)
 ```
-Trains the model on new corpora.
+Trains the model on new corpora. This method loads the full model into memory.
 
 > location: Union[str, Path]
 
@@ -65,23 +65,53 @@ Disables the loading progress bar.
 prune(min_counts) -> None
 ```
 
+Prunes the model according to minimum counts for each order. Combines the pruned token counts into an unknown (<UNK>) token. This method loads the full model into memory.
+
+> min_counts: List[int]
+
+Minimum counts for each order, as indicated by index (first value is for N=1 and so forth, following KenLM). The last value is used for any higher orders. The value is inclusive, so using 1 would still keep all tokens.
+
 ***
 
 ```
 orders() -> List[int]
 ```
+Returns the orders currently present in the model.
 
 ***
 
 ```
 iterate_ngrams(order, mode="standard", seed=None, with_counts=False) -> Union[Iterator[Tuple[NGram, int]], Iterator[NGram]]
 ```
+Returns an iterator over the ngrams in the model of a given order.
+
+> order: int
+
+The order to get ngrams for.
+
+> mode: str, default="standard"
+
+The method by which to iterate the ngrams. "standard" is the quickest and returns the ngrams in arbitrary order. "greedy_ascend" and "greedy_descend" use a depth-first approach that orders the tokens by count at each step. "ascend" and "descend" yield fully-sorted ngrams, but require loading all ngrams before returning the iterator. "greedy_shuffle" and "shuffle" randomize the token order, analogously to the sorted versions.
+
+> seed: int, default=None
+
+Sets the seed for randomness when using "greedy_shuffle" or "shuffle" for the mode.
+
+> with_counts: bool, default=False
+
+Yields tuples of ngram and count instead of simply the ngram.
 
 ***
 
 ```
 get_order_count(order) -> int
 ```
+
+Returns the number of ngrams in the model for a given order.
+
+> order: int
+
+The order to use.
 
 ***
 
