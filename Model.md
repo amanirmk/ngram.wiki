@@ -162,12 +162,30 @@ The ngram to obtain the log probability for.
 ```
 conditional_distribution(ngram, order) -> Dict[str, float]
 ```
+Returns a mapping from tokens to conditional probabilities, calculated using the provided order. If the order is 3, then the last 2 tokens in the ngram would be used to predict the next token.
+
+> ngram: NGram
+
+The ngram of preceding text.
+
+> order: int
+
+The order to use for computing probabilities.
 
 ***
 
 ```
 conditional_probability(ngram, order) -> Dict[str, float]
 ```
+Returns the conditional probability of the final token in the ngram, calculated using the provided order. If the order is 2, then the last token in the ngram would be predicted using the second to last token.
+
+> ngram: NGram
+
+The ngram of text, both context and item to predict.
+
+> order: int
+
+The order to use for computing probabilities.
 
 ***
 
