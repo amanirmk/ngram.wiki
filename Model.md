@@ -192,27 +192,60 @@ The order to use for computing probabilities.
 ```
 conditional_probability_with_backoff(ngram) -> Tuple[float, int, bool]
 ```
-Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the <UNK> token. 
+Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the <UNK> token.
 
 > ngram: NGram
 
 The ngram of text, both context and item to predict. 
 
+***
+
 ```
 logprobs_per_token(ngram) -> List[Tuple[str, float, int, bool]]
 ```
+For each token in the ngram, returns a tuple of the token, its log probability (computed from conditional_probability_with_backoff), the order used, and whether the token is out of vocabulary.
+
+> ngram: NGram
+
+The ngram of text.
 
 ***
 
 ```
 estimate_logprob(ngram, alpha=0.4) -> float
 ```
+Estimates the log probability of the full ngram using logprobs_per_token with stupid backoff.
+
+> ngram: NGram
+
+The ngram of text.
+
+> alpha: float, default=0.4
+
+The discount factor for using lower orders. The default value of 0.4 comes from the original Google paper (Brants et al., 2007).
 
 ***
 
 ```
 generate(max_tokens, order=None, from_bos=False, seed=None) -> NGram
 ```
+Samples a full ngram/sentence using the conditional distribution for the given order. Generates text until reaching max_tokens, an end of sentence token, or the conditional distribution has all probability mass on <UNK>. Method requires that all orders from 1 to the given order are present in the model.
+
+> max_tokens: int
+
+The maximum number of tokens to generate.
+
+> order: int, default=None
+
+The order to use. If left empty, will use the maximum order in the model. Lower orders are used until the generated text is long enough.
+
+> from_bos: bool, default=False
+
+Whether to start generating from the beginning of sentence token. Will throw an error if the model has not been trained with sentence boundaries.
+
+> seed: int, default=None
+
+The seed for the random sampling.
 
 ***
 
