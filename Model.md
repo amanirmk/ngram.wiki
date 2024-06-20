@@ -118,24 +118,44 @@ The order to use.
 ```
 get_count(ngram) -> int
 ```
+Returns the absolute count of an ngram.
+
+> ngram: NGram
+
+The ngram to obtain the count for.
 
 ***
 
 ```
 get_frequency(ngram) -> float
 ```
+Returns the relative frequency of an ngram. This is the count divided by the order count.
+
+> ngram: NGram
+
+The ngram to obtain the frequency for.
 
 ***
 
 ```
 get_fpm(ngram) -> float
 ```
+Returns the frequency per million of an ngram. This is simply the frequency multiplied by 1_000_000.
+
+> ngram: NGram
+
+The ngram to obtain the frequency per million for.
 
 ***
 
 ```
 get_logprob(ngram) -> float
 ```
+Returns the log probability of an ngram. This is simply the frequency in log10.
+
+> ngram: NGram
+
+The ngram to obtain the log probability for.
 
 ***
 
