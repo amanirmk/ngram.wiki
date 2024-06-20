@@ -321,3 +321,48 @@ Divides the percentiles from 1 to 100 into this many intervals. Used only for th
 The number of bins to use for the histogram approximation (see method description). Used only for the percentiles of pairwise differences.
 
 ## Examples
+
+Training a new model
+
+```
+from ngram.model import Model
+
+model = Model("models/coca_model")
+model.read_from("data/coca/", orders=[1,2,3,4])
+model.prune([0, 2]) # remove all ngrams with only one occurrence except for unigrams
+model.save()
+```
+
+Modifying an old model
+
+```
+from ngram.model import Model
+
+model = Model("models/coca_model", read_only=True)
+model.read_from("data/movies/")
+model.save("models/coca_and_movies_model")
+```
+
+Using a model
+
+```
+from ngram.model import Model
+from ngram.datatypes import NGram
+
+model = Model("models/coca_model", read_only=True)
+model.load_into_memory() # depending on how much you plan to do, but it's usually better to load
+
+ngram = NGram(text="hello how are you")
+
+model.get_count(ngram)
+>> 26
+
+model.get_order_count(4)
+>> 8603745
+
+model.get_frequency(ngram)
+>> 0.00000302193986456
+
+model.get_fpm(ngram)
+>> 3.02193986456
+```
