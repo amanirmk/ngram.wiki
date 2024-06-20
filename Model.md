@@ -268,19 +268,56 @@ Removes this percent of the least frequent ngrams before computing the percentil
 
 > num: int, default=400
 
-Divides the percentiles from 1 to 100 into this many bins.
+Divides the percentiles from 1 to 100 into this many intervals.
 
 ***
 
 ```
 get_percentiles_of_pairwise_differences(orders, min_counts=None, chop_percent=0.0, num_bins=10_000) -> Dict[int, Tuple[np.ndarray, np.ndarray]]
 ```
+Returns a mapping from an order to the percentiles for pairwise differences of ngram counts for that order. The percentiles are given as a tuple of pctile_vals (the count differences corresponding to the percentiles) and pctiles (the actual percentiles from 1 to 100). Given that computing pairwise differences is O(N^2) in the number of (unique) ngrams, this approach approximates the distribution by doing pairwise differences of histogram bins. Thus it is O(N^2) in the number of bins, which we set 10_000. The binning is done in log-space because the data is log-normal. 
+
+> orders: List[int]
+
+The orders to retrieve percentiles for.
+
+> min_counts: List[int], default=None
+
+Only includes ngrams with counts above the minimum for each order when computing the percentiles.
+
+> chop_percent: float, default=0.0
+
+Removes this percent of the least frequent ngrams before computing the percentiles. This is not as a decimal, so 5.0 corresponds to 5%.
+
+> num_bins: int, default=10_000
+
+The number of bins to use for the histogram approximation (see method description).
 
 ***
 
 ```
 get_all_percentiles(orders, min_counts=None, chop_percent=0.0, num=400, num_bins=10_000) -> Tuple[Dict[int, Tuple[np.ndarray, np.ndarray]], Dict[int, Tuple[np.ndarray, np.ndarray]]]
 ```
+Returns a tuple of the results from get_percentiles and get_percentiles_of_pairwise_differences. It is faster than calling the methods separately which results in repeated computation. See those methods for more details.
 
+> orders: List[int]
+
+The orders to retrieve percentiles for.
+
+> min_counts: List[int], default=None
+
+Only includes ngrams with counts above the minimum for each order when computing the percentiles.
+
+> chop_percent: float, default=0.0
+
+Removes this percent of the least frequent ngrams before computing the percentiles. This is not as a decimal, so 5.0 corresponds to 5%.
+
+> num: int, default=400
+
+Divides the percentiles from 1 to 100 into this many intervals. Used only for the regular percentiles.
+
+> num_bins: int, default=10_000
+
+The number of bins to use for the histogram approximation (see method description). Used only for the percentiles of pairwise differences.
 
 ## Examples
