@@ -192,8 +192,11 @@ The order to use for computing probabilities.
 ```
 conditional_probability_with_backoff(ngram) -> Tuple[float, int, bool]
 ```
+Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the <UNK> token. 
 
-***
+> ngram: NGram
+
+The ngram of text, both context and item to predict. 
 
 ```
 logprobs_per_token(ngram) -> List[Tuple[str, float, int, bool]]
