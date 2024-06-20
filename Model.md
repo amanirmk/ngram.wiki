@@ -23,18 +23,41 @@ Will automatically resave the model file upon object deletion.
 ```
 load_into_memory() -> None
 ```
+Loads the entire model file into memory. This can take a while and use a lot of memory, but it is much faster to call various methods on the model. If the model is not loaded, only the json required to execute methods will be loaded, but they will be reloaded each time the method is called. Some methods will automatically load the full model.
 
 ***
 
 ```
 save(model_file=None) -> None
 ```
+Saves the model in a json file.
+
+> model_file: Union[str, Path], default=None
+
+The file to save the model to. If left empty, will save to the location provided at model initialization.
 
 ***
 
 ```
 read_from(location, orders=None, include_sentence_boundaries=False, disable_tqdm=True)
 ```
+Trains the model on new corpora.
+
+> location: Union[str, Path]
+
+A file or a folder of files (may be nested) that contain preprocessed text to train on. Each sentence should be a separate line.
+
+> orders: List[int], default=None
+
+The ngram orders to train. If left empty, will use the orders currently in the model. Will throw an error if there are no orders to use.
+
+> include_sentence_boundaries: bool, default=False
+
+If true, will add sentence beginning and ending tokens (<S> and </S>) to each line.
+
+> disable_tqdm: bool, default=True
+
+Disables the loading progress bar.
 
 ***
 
