@@ -354,6 +354,8 @@ model.load_into_memory() # depending on how much you plan to do, but it's usuall
 
 ngram = NGram(text="hello how are you")
 
+# the following outputs are fabricated but consistent with each other
+
 model.get_count(ngram)
 >> 26
 
@@ -365,4 +367,16 @@ model.get_frequency(ngram)
 
 model.get_fpm(ngram)
 >> 3.02193986456
+
+model.conditional_distribution(ngram)
+>> {"today": 0.4, "this": 0.25, "doing": 0.3, "<UNK>": 0.05}
+
+model.conditional_distribution(ngram[:-1])
+>> {"you": 0.6, "they": 0.1, "we": 0.15, "the": 0.13, "<UNK>": 0.02}
+
+model.conditional_probability(ngram, order=4)
+>> 0.6
+
+model.conditional_probability_with_backoff(ngram)
+>> (0.6, 4, False)
 ```
