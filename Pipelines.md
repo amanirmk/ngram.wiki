@@ -31,7 +31,32 @@ python -m ngram --action=train
 python -m ngram --action=analyze
 ```
 
+> --model_file: str
+
+> --stimuli_file: str
+
+> --columns_for_analysis: List[str], default=["high_item", "low_item"]
+
+> --min_counts: List[int], default=[0]
+
+> --chop_percent: float, default=0.0
+
 ## Stimuli Construction
 ```
 python -m ngram --action=construct
 ```
+> --model_file: str
+
+> --stimuli_file: str
+
+> --n_candidates: int, default=None
+
+> --length
+
+> --max_per_prefix: int, default=None
+
+> --min_candidate_fpm: float, default=0.0
+
+> --min_counts: List[int], default=[0]
+
+> --chop_percent: float, default=0.0
