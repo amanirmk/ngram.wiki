@@ -1,5 +1,4 @@
 ## Corpora Preprocessing
-
 ```
 python -m ngram --action=preprocess
 ```
@@ -10,6 +9,7 @@ python -m ngram --action=preprocess
 
 > --combine_files_as: str, default=None
 
+## Model Training
 ```
 python -m ngram --action=train
 ```
@@ -26,7 +26,12 @@ python -m ngram --action=train
 
 > --min_counts: List[int], default=None
 
+## Stimuli Analysis
 ```
 python -m ngram --action=analyze
 ```
 
+## Stimuli Construction
+```
+python -m ngram --action=construct
+```
