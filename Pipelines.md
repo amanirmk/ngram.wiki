@@ -8,14 +8,25 @@ python -m ngram --action=preprocess
 
 > --corpora_processed: str, default="./data/corpora_processed"
 
-> --combine_files_as: Optional[str], default=None
+> --combine_files_as: str, default=None
 
 ```
 python -m ngram --action=train
 ```
 
-> model_files: str, default="./data/model_files"
+> --model_files: str, default="./data/model_files"
 
-> model_name: str, default="model"
+> --model_name: str, default="model"
 
-> read_from: Optional[str], default=None
+> --read_from: str, default=None
+
+> --orders: List[int], default=[1,2,3,4]
+
+> --include_sentence_boundaries: bool, default=False
+
+> --min_counts: List[int], default=None
+
+```
+python -m ngram --action=analyze
+```
+
