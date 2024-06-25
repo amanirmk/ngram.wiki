@@ -19,6 +19,7 @@ All of the text is run through the following four steps before being fed to the 
 ## Analysis columns
 For all: \<class> $\in$ {high, low} and \<k> $\in$ {1, 2, 3, 4} (assuming default orders. If given custom orders, will use all provided and treat the maximum like how k=4 is described below).
 
+### Analyzing stimulus pairs
 - `<class>_item`: The string of the ngram that has higher/lower 4-gram frequency.
 - `tokenized_<class>_item`: The tokenized version of the item (identical when constructed).
 - `<class>_item_count_<k>`: The count of the final k-gram for the item.
@@ -34,3 +35,14 @@ For all: \<class> $\in$ {high, low} and \<k> $\in$ {1, 2, 3, 4} (assuming defaul
 - `p_score_hard`: The difference in p_\<k> between the 4-gram and the highest of the subgrams.
 - `goodness`: A way of scoring candidates beyond the filtering (note, filtering first is often important for goodness to be meaningful). Presently: p_4 * (1 - p_3) * (1 - p_2) * (1 - p_1) * r_score_hard * p_score_hard * d_4
 - `meets_thresholds`: Boolean which indicates the pair meets the following filtering criteria: d_1 ≤ 256, d_2 ≤ 64, d_3 ≤ 16, d_4 ≥ 4, r_score_hard > 0, p_score_hard > 0. This column is only provided when the model orders are [1,2,3,4], as the criteria was designed for this case. For constructing 4-word stimuli pairs, we recommend setting min_candidate_fpm=1, filtering for meets_thresholds, and sorting by goodness.
+
+### Analyzing sentences
+- `sentence`: The string of the ngram.
+- `tokenized_sentence`: The tokenized version of the ngram.
+- `estimated_logprob`: The estimated log probability of the full sentence, computed using Model.estimate_logprob().
+- `logprob_per_token`: A list of tuples. For each token in the ngram, provides a tuple of the token, its log probability, the order used, and whether the token is out of vocabulary. Computed using Model.logprobs_per_token().
+- `count_<k>`: A list of ints. Provides the absolute count for each subgram of order k.
+- `fpm_<k>`: A list of floats. Provides the relative frequency for each subgram of order k.
+- `percentile_<k>`: A list of floats. Provides the percentile of the frequency for each subgram of order k. Computed using Model.get_percentiles().
+- `avg_percentile_<k>`: The average of percentile_\<k>.
+- `any_oov_<k>`: Boolean indicating whether any of the order k subgrams are out of vocabulary.
