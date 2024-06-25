@@ -1,6 +1,6 @@
 ## Preprocessing
 
-All of the text is run through the following four steps before being fed to the model. All preprocessing steps are detailed in `ngram/processing.py` and are called from the function at the bottom of the file.
+All of the text is run through the following four steps before being fed to the model. All preprocessing steps are detailed in `ngram/processing.py` and are called from the function at the bottom of the file. Methods were designed with the following corpora in mind: [COCA (Spoken subset)](https://www.english-corpora.org//coca/help/spoken.asp), [Cornell Movies](https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html), [Movies](https://www.english-corpora.org/movies/), [TV](https://www.english-corpora.org/tv/), and [SOAP](https://www.english-corpora.org/soap/).
 
 1. `augment_lines`: This step does the heavy lifting to remove junk from the original corpora.
     1. Removes metadata, hyphens from words (”well-known” → “wellknown”), text in brackets/parentheses, double-quotes, spaces before punctuation, spaces between contractions (”do n’t” → “don’t”), spaces between colloquial contractions (”wan na” → “wanna”), and spaces between times ("7: 30” → “7:30”).
