@@ -3,28 +3,50 @@
 python -m ngram --action=preprocess
 ```
 
-> --corpora: str, default="./data/corpora"
+> --input_folder: str
 
-> --corpora_processed: str, default="./data/corpora_processed"
+A folder of text corpora to preprocess, may be nested.
+
+> --output_folder: str
+
+A folder to place the preprocessed corpora in. By default, the same structure as the input_folder will be reconstructed in the output_folder. You can change this behavior with combine_files_as.
 
 > --combine_files_as: str, default=None
+
+By default, the same structure as the input_folder will be reconstructed in the output_folder. Provide a filename here to create a single file in the output folder that contains all of the preprocessed corpora.
+
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
 
 ## Model Training
 ```
 python -m ngram --action=train
 ```
 
-> --model_files: str, default="./data/model_files"
+> --model_file: str
 
-> --model_name: str, default="model"
+File to save the model to. If the model already exists, this will further train the same model.
 
-> --read_from: str, default=None
+> --read_from: str
+
+A file or a folder of files (may be nested) that contain preprocessed text to train on. Each sentence should be a separate line.
 
 > --orders: List[int], default=[1,2,3,4]
 
+The ngram orders to train the model with.
+
 > --include_sentence_boundaries: bool, default=False
 
+If true, will add sentence beginning and ending tokens (\<S> and \</S>) to each line.
+
 > --min_counts: List[int], default=None
+
+Prunes the model according to minimum counts for each order. Combines the pruned token counts into an unknown (\<UNK>) token.
+
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
 
 ## Stimuli Analysis
 ```
@@ -33,13 +55,31 @@ python -m ngram --action=analyze
 
 > --model_file: str
 
-> --stimuli_file: str
+File for the model to use for analysis.
+
+> --input_file: str
+
+CSV File of stimuli for the model to analyze.
+
+> --output_file: str
+
+CSV File to save the analyzed stimuli to.
 
 > --columns_for_analysis: List[str], default=["high_item", "low_item"]
 
+The CSV column names that hold the stimuli for analysis. If given one column, the analysis will be of the individual sentences. If given two columns, the analysis will be of the stimuli pairs.
+
 > --min_counts: List[int], default=[0]
 
+Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
+
 > --chop_percent: float, default=0.0
+
+Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
+
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
 
 ## Stimuli Construction
 ```
@@ -47,16 +87,36 @@ python -m ngram --action=construct
 ```
 > --model_file: str
 
-> --stimuli_file: str
+File for the model to use for construction and analysis.
+
+> --output_file: str
+
+CSV File to save the constructed stimuli to.
+
+> --length: int, default=4
+
+Number of words to make each stimulus item.
 
 > --n_candidates: int, default=None
 
-> --length
+Maximum number of candidate stimuli pairs to construct. None means no limit.
 
 > --max_per_prefix: int, default=None
 
+Maximum number of sentences with same prefix to pair up as candidate stimuli pairs. Results in up to $n \choose 2$ pairs of similar form.
+
 > --min_candidate_fpm: float, default=0.0
+
+Minimum frequency per million for a candidate stimuli item.
 
 > --min_counts: List[int], default=[0]
 
+Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
+
 > --chop_percent: float, default=0.0
+
+Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
+
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
