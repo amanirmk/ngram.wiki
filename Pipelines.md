@@ -1,7 +1,8 @@
 ## Corpora Preprocessing
 ```
-python -m ngram --action=preprocess
+python -m ngram --action=preprocess [see args below]
 ```
+Prepares text corpora for model training.
 
 > --input_folder: str
 
@@ -21,8 +22,9 @@ Disables the progress bar. Recommended if the log is being saved (like on OpenMi
 
 ## Model Training
 ```
-python -m ngram --action=train
+python -m ngram --action=train [see args below]
 ```
+Trains a model on preprocessed corpora.
 
 > --model_file: str
 
@@ -50,8 +52,9 @@ Disables the progress bar. Recommended if the log is being saved (like on OpenMi
 
 ## Stimuli Analysis
 ```
-python -m ngram --action=analyze
+python -m ngram --action=analyze [see args below]
 ```
+Analyzes a file of potential stimuli with a trained ngram model.
 
 > --model_file: str
 
@@ -83,8 +86,10 @@ Disables the progress bar. Recommended if the log is being saved (like on OpenMi
 
 ## Stimuli Construction
 ```
-python -m ngram --action=construct
+python -m ngram --action=construct [see args below]
 ```
+Constructs and then analyzes a file of potential stimuli with a trained ngram model.
+
 > --model_file: str
 
 File for the model to use for construction and analysis.
