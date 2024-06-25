@@ -39,7 +39,7 @@ subgrams(order, partial=False) -> List[NGram]
 ```
 Returns lower order N-gram subsequences.
 
-> order: int
+> order: int, REQUIRED
 
 The order to use.
 
