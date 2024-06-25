@@ -72,7 +72,7 @@ CSV File to save the analyzed stimuli to.
 
 The CSV column names that hold the stimuli for analysis. If given one column, the analysis will be of the individual sentences. If given two columns, the analysis will be of the stimuli pairs.
 
-> --min_counts: List[int], default=[0]
+> --min_counts: List[int], default=None
 
 Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
 
@@ -114,7 +114,7 @@ Maximum number of sentences with same prefix to pair up as candidate stimuli pai
 
 Minimum frequency per million for a candidate stimuli item.
 
-> --min_counts: List[int], default=[0]
+> --min_counts: List[int], default=None
 
 Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
 
