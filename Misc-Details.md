@@ -46,3 +46,8 @@ For all: \<class> $\in$ {high, low} and \<k> $\in$ {1, 2, 3, 4} (assuming defaul
 - `percentile_<k>`: A list of floats. Provides the percentile of the frequency for each subgram of order k. Computed using Model.get_percentiles().
 - `avg_percentile_<k>`: The average of percentile_\<k>.
 - `any_oov_<k>`: Boolean indicating whether any of the order k subgrams are out of vocabulary.
+
+## Model structure
+The model is simply a JSON file containing a prefix tree (trie). The first level contains the order of the ngram, while subsequent levels correspond to tokens. Each node contains the absolute count of the subgram, under "COUNT". The model is un-smoothed and directly reflects the raw statistics of the corpora. If the model has pruning or sentence boundaries, there will be special tokens \<S>, \</S>, and \<UNK>, for the start of sentence, end of sentence, and unknown tokens respectively.
+
+This structure means that the number of 4-grams is located at `4.COUNT`, and the number of occurrences of "how are you doing" is located at `4.how.are.you.doing.COUNT`. Note that `3.how.are.you.COUNT` is the total number of "how are you" occurrences, while `4.how.are.you.COUNT` is the number of 4-grams that begin with "how are you". These are generally different values. The latter is useful for relative probabilities, for example: The probability $P(\text{doing}\ |\ \text{how are you})$ is given by `4.how.are.you.doing.COUNT / 4.how.are.you.COUNT`.
