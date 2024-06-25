@@ -53,7 +53,7 @@ The ngram orders to train. If left empty, will use the orders currently in the m
 
 > include_sentence_boundaries: bool, default=False
 
-If true, will add sentence beginning and ending tokens (<S> and </S>) to each line.
+If true, will add sentence beginning and ending tokens (\<S> and \</S>) to each line.
 
 > disable_tqdm: bool, default=True
 
@@ -65,7 +65,7 @@ Disables the loading progress bar.
 prune(min_counts) -> None
 ```
 
-Prunes the model according to minimum counts for each order. Combines the pruned token counts into an unknown (<UNK>) token. This method loads the full model into memory.
+Prunes the model according to minimum counts for each order. Combines the pruned token counts into an unknown (\<UNK>) token. This method loads the full model into memory.
 
 > min_counts: List[int]
 
@@ -192,7 +192,7 @@ The order to use for computing probabilities.
 ```
 conditional_probability_with_backoff(ngram) -> Tuple[float, int, bool]
 ```
-Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the <UNK> token.
+Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the \<UNK> token.
 
 > ngram: NGram
 
@@ -229,7 +229,7 @@ The discount factor for using lower orders. The default value of 0.4 comes from 
 ```
 generate(max_tokens, order=None, from_bos=False, seed=None) -> NGram
 ```
-Samples a full ngram/sentence using the conditional distribution for the given order. Generates text until reaching max_tokens, an end of sentence token, or the conditional distribution has all probability mass on <UNK>. Method requires that all orders from 1 to the given order are present in the model.
+Samples a full ngram/sentence using the conditional distribution for the given order. Generates text until reaching max_tokens, an end of sentence token, or the conditional distribution has all probability mass on \<UNK>. Method requires that all orders from 1 to the given order are present in the model.
 
 > max_tokens: int
 
