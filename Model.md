@@ -6,7 +6,7 @@ ngram.model.Model(model_file, read_only=False, autosave=False) -> Model
 
 Class for the N-gram model. Used to extract and work with N-grams from a corpus.
 
-> model_file: Union[str, Path]
+> model_file: Union[str, Path], REQUIRED
 
 The file to load the model from. Provide a new filename to create a new model.
 
@@ -43,7 +43,7 @@ read_from(location, orders=None, include_sentence_boundaries=False, disable_tqdm
 ```
 Trains the model on new corpora. This method loads the full model into memory.
 
-> location: Union[str, Path]
+> location: Union[str, Path], REQUIRED
 
 A file or a folder of files (may be nested) that contain preprocessed text to train on. Each sentence should be a separate line.
 
@@ -67,7 +67,7 @@ prune(min_counts) -> None
 
 Prunes the model according to minimum counts for each order. Combines the pruned token counts into an unknown (\<UNK>) token. This method loads the full model into memory.
 
-> min_counts: List[int]
+> min_counts: List[int], REQUIRED
 
 Minimum counts for each order, as indicated by index (first value is for N=1 and so forth, following KenLM). The last value is used for any higher orders. The value is inclusive, so using 1 would still keep all tokens.
 
@@ -85,7 +85,7 @@ iterate_ngrams(order, mode="standard", seed=None, with_counts=False) -> Union[It
 ```
 Returns an iterator over the ngrams in the model of a given order.
 
-> order: int
+> order: int, REQUIRED
 
 The order to get ngrams for.
 
@@ -109,7 +109,7 @@ get_order_count(order) -> int
 
 Returns the number of ngrams in the model for a given order.
 
-> order: int
+> order: int, REQUIRED
 
 The order to use.
 
@@ -120,7 +120,7 @@ get_count(ngram) -> int
 ```
 Returns the absolute count of an ngram.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram to obtain the count for.
 
@@ -131,7 +131,7 @@ get_frequency(ngram) -> float
 ```
 Returns the relative frequency of an ngram. This is the count divided by the order count.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram to obtain the frequency for.
 
@@ -142,7 +142,7 @@ get_fpm(ngram) -> float
 ```
 Returns the frequency per million of an ngram. This is simply the frequency multiplied by 1_000_000.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram to obtain the frequency per million for.
 
@@ -153,7 +153,7 @@ get_logprob(ngram) -> float
 ```
 Returns the log probability of an ngram. This is simply the frequency in log10.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram to obtain the log probability for.
 
@@ -164,11 +164,11 @@ conditional_distribution(ngram, order) -> Dict[str, float]
 ```
 Returns a mapping from tokens to conditional probabilities, calculated using the provided order. If the order is 3, then the last 2 tokens in the ngram would be used to predict the next token.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram of preceding text.
 
-> order: int
+> order: int, REQUIRED
 
 The order to use for computing probabilities.
 
@@ -179,11 +179,11 @@ conditional_probability(ngram, order) -> Dict[str, float]
 ```
 Returns the conditional probability of the final token in the ngram, calculated using the provided order. If the order is 2, then the last token in the ngram would be predicted using the second to last token.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram of text, both context and item to predict.
 
-> order: int
+> order: int, REQUIRED
 
 The order to use for computing probabilities.
 
@@ -194,7 +194,7 @@ conditional_probability_with_backoff(ngram) -> Tuple[float, int, bool]
 ```
 Returns the conditional probability of the final token in the ngram (calculated using the longest order possible), the order used, and whether the final token is out of vocabulary. If the token is out of vocabulary, this will return the conditional probability for the \<UNK> token.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram of text, both context and item to predict. 
 
@@ -205,7 +205,7 @@ logprobs_per_token(ngram) -> List[Tuple[str, float, int, bool]]
 ```
 For each token in the ngram, returns a tuple of the token, its log probability (computed from conditional_probability_with_backoff), the order used, and whether the token is out of vocabulary.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram of text.
 
@@ -216,7 +216,7 @@ estimate_logprob(ngram, alpha=0.4) -> float
 ```
 Estimates the log probability of the full ngram using logprobs_per_token with stupid backoff.
 
-> ngram: NGram
+> ngram: NGram, REQUIRED
 
 The ngram of text.
 
@@ -231,7 +231,7 @@ generate(max_tokens, order=None, from_bos=False, seed=None) -> NGram
 ```
 Samples a full ngram/sentence using the conditional distribution for the given order. Generates text until reaching max_tokens, an end of sentence token, or the conditional distribution has all probability mass on \<UNK>. Method requires that all orders from 1 to the given order are present in the model.
 
-> max_tokens: int
+> max_tokens: int, REQUIRED
 
 The maximum number of tokens to generate.
 
@@ -254,7 +254,7 @@ get_percentiles(orders, min_counts=None, chop_percent=0.0, num=400) -> Dict[int,
 ```
 Returns a mapping from an order to the percentiles for ngram counts of that order. The percentiles are given as a tuple of pctile_vals (the counts corresponding to the percentiles) and pctiles (the actual percentiles from 1 to 100).
 
-> orders: List[int]
+> orders: List[int], REQUIRED
 
 The orders to retrieve percentiles for.
 
@@ -277,7 +277,7 @@ get_percentiles_of_pairwise_differences(orders, min_counts=None, chop_percent=0.
 ```
 Returns a mapping from an order to the percentiles for pairwise differences of ngram counts for that order. The percentiles are given as a tuple of pctile_vals (the count differences corresponding to the percentiles) and pctiles (the actual percentiles from 1 to 100). Given that computing pairwise differences is O(N^2) in the number of (unique) ngrams, this approach approximates the distribution by doing pairwise differences of histogram bins. Thus it is O(N^2) in the number of bins, which we set 10_000. The binning is done in log-space because the data is log-normal. 
 
-> orders: List[int]
+> orders: List[int], REQUIRED
 
 The orders to retrieve percentiles for.
 
@@ -300,7 +300,7 @@ get_all_percentiles(orders, min_counts=None, chop_percent=0.0, num=400, num_bins
 ```
 Returns a tuple of the results from get_percentiles and get_percentiles_of_pairwise_differences. It is faster than calling the methods separately which results in repeated computation. See those methods for more details.
 
-> orders: List[int]
+> orders: List[int], REQUIRED
 
 The orders to retrieve percentiles for.
 
