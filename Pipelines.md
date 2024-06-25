@@ -4,11 +4,11 @@ python -m ngram --action=preprocess [see args below]
 ```
 Prepares text corpora for model training.
 
-> --input_folder: str
+> --input_folder: str, REQUIRED
 
 A folder of text corpora to preprocess, may be nested.
 
-> --output_folder: str
+> --output_folder: str, REQUIRED
 
 A folder to place the preprocessed corpora in. By default, the same structure as the input_folder will be reconstructed in the output_folder. You can change this behavior with combine_files_as.
 
@@ -26,11 +26,11 @@ python -m ngram --action=train [see args below]
 ```
 Trains a model on preprocessed corpora.
 
-> --model_file: str
+> --model_file: str, REQUIRED
 
 File to save the model to. If the model already exists, this will further train the same model.
 
-> --read_from: str
+> --read_from: str, REQUIRED
 
 A file or a folder of files (may be nested) that contain preprocessed text to train on. Each sentence should be a separate line.
 
@@ -56,15 +56,15 @@ python -m ngram --action=analyze [see args below]
 ```
 Analyzes a file of potential stimuli with a trained ngram model.
 
-> --model_file: str
+> --model_file: str, REQUIRED
 
 File for the model to use for analysis.
 
-> --input_file: str
+> --input_file: str, REQUIRED
 
 CSV File of stimuli for the model to analyze.
 
-> --output_file: str
+> --output_file: str, REQUIRED
 
 CSV File to save the analyzed stimuli to.
 
@@ -90,11 +90,11 @@ python -m ngram --action=construct [see args below]
 ```
 Constructs and then analyzes a file of potential stimuli with a trained ngram model.
 
-> --model_file: str
+> --model_file: str, REQUIRED
 
 File for the model to use for construction and analysis.
 
-> --output_file: str
+> --output_file: str, REQUIRED
 
 CSV File to save the constructed stimuli to.
 
