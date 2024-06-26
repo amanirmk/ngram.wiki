@@ -134,7 +134,7 @@ Removes this percent of the least frequent ngrams before computing the percentil
 ```
 python -m ngram --action=extend [see args below]
 ```
-Takes a file of sentences and extends them to reach a given length.
+Takes a file of sentences and extends them to reach a given length with a trained ngram model.
 
 > --model_file: str, REQUIRED
 
