@@ -227,7 +227,7 @@ The discount factor for using lower orders. The default value of 0.4 comes from 
 ***
 
 ```
-extend(ngram, tokens_to_add, allow_eos=False, order=None, flexible_order=True, min_prob=0.0, max_prob=1.0, mode="sample", seed=None)
+extend(ngram, tokens_to_add, allow_eos=False, order=None, flexible_order=True, min_prob=0.0, max_prob=1.0, mode="sample", seed=None) -> NGram
 ```
 Extends an ngram by greedily adding tokens from the conditional distribution.
 
