@@ -114,6 +114,14 @@ Maximum number of sentences with same prefix to pair up as candidate stimuli pai
 
 Minimum frequency per million for a candidate stimuli item.
 
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
+
+> --do_analysis: bool, default=False
+
+Will run stimuli pair analysis on the constructed candidates. See below analysis-specific arguments.
+
 > --min_counts: List[int], default=None
 
 Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
@@ -121,7 +129,3 @@ Only includes counts above the minimum for each order when computing the percent
 > --chop_percent: float, default=0.0
 
 Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
-
-> --disable_tqdm: bool, default=False
-
-Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
