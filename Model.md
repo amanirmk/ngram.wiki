@@ -227,17 +227,56 @@ The discount factor for using lower orders. The default value of 0.4 comes from 
 ***
 
 ```
-generate(max_tokens, order=None, from_bos=False, seed=None) -> NGram
+extend(ngram, tokens_to_add, allow_eos=False, order=None, flexible_order=True, min_prob=0.0, max_prob=1.0, mode="sample", seed=None)
 ```
-Samples a full ngram/sentence using the conditional distribution for the given order. Generates text until reaching max_tokens, an end of sentence token, or the conditional distribution has all probability mass on \<UNK>. Method requires that all orders from 1 to the given order are present in the model.
+Extends an ngram by greedily adding tokens from the conditional distribution.
+
+> ngram: NGram, REQUIRED
+
+The initial ngram to extend, may be empty.
+
+> tokens_to_add: int, REQUIRED
+
+The number of tokens to add to the initial ngram.
+
+> allow_eos: bool, default=False
+
+If true, will allow the model to sample end of sentence tokens (if in the model) and return prematurely.
+
+> order: int, default=None
+
+The order to use for the conditional distribution. If none, will use the largest in the model that does not exceed the length of the current ngram plus one (for the new token).
+
+> flexible_order: bool, default=True
+
+Determines the behavior when the conditional distribution contains no next tokens. If true, will progressively try lower orders in the model. If false, will stop and return <FILLER> for the remaining tokens to add.
+
+> min_prob: float, default=0.0
+
+Will only consider tokens with conditional probability above or equal to this value.
+
+> max_prob: float, default=1.0
+
+Will only consider tokens with conditional probability below or equal to this value.
+
+> mode: str, default="sample"
+
+Method for selecting next tokens. If "sample", will sample tokens according to their probabilities. If "minimize" or "maximize", will deterministically select the lowest or highest probability token.
+
+> seed: int, default=None
+
+Seed for the random sampling. Only relevant if mode="sample".
+
+***
+
+```
+generate(max_tokens, from_bos=False, seed=None) -> NGram
+```
+Samples a full ngram/sentence greedily using the conditional distribution until max_tokens is reached or and end of sentence token is drawn.
 
 > max_tokens: int, REQUIRED
 
 The maximum number of tokens to generate.
-
-> order: int, default=None
-
-The order to use. If left empty, will use the maximum order in the model. Lower orders are used until the generated text is long enough.
 
 > from_bos: bool, default=False
 
