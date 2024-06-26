@@ -92,7 +92,7 @@ Constructs and then analyzes a file of potential stimuli with a trained ngram mo
 
 > --model_file: str, REQUIRED
 
-File for the model to use for construction and analysis.
+File for the model to use for the construction (and analysis).
 
 > --output_file: str, REQUIRED
 
@@ -121,6 +121,64 @@ Disables the progress bar. Recommended if the log is being saved (like on OpenMi
 > --do_analysis: bool, default=False
 
 Will run stimuli pair analysis on the constructed candidates. See below analysis-specific arguments.
+
+> --min_counts: List[int], default=None
+
+Only includes counts above the minimum for each order when computing the percentiles (part of the analysis).  
+
+> --chop_percent: float, default=0.0
+
+Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
+
+## Stimuli Extension
+```
+python -m ngram --action=extend [see args below]
+```
+Takes a file of sentences and extends them to reach a given length.
+
+> --model_file: str, REQUIRED
+
+File for the model to use for extension (and analysis).
+
+> --input_file: str, REQUIRED
+
+CSV File containing the initial sentences.
+
+> --sentence_column: str, REQUIRED
+
+The column name for the sentences in the input_file CSV.
+
+> --output_file: str, REQUIRED
+
+CSV File to save the extended sentences to.
+
+> --length: int, default=4
+
+Number of words to make each sentence.
+
+> --min_prob: float, default=0.0
+
+Will only consider adding tokens with conditional probability above or equal to this value.
+
+> --max_prob: float, default=1.0
+
+Will only consider adding tokens with conditional probability below or equal to this value.
+
+> --extend_mode: str, default="sample"
+
+Method for selecting next tokens. If "sample", will sample tokens according to their probabilities. If "minimize" or "maximize", will deterministically select the lowest or highest probability token.
+
+> --sampling_seed: int, default=None
+
+Seed for the random sampling. Only relevant if extend_mode="sample".
+
+> --disable_tqdm: bool, default=False
+
+Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
+
+> --do_analysis: bool, default=False
+
+Will run analysis on the extended sentences. See below analysis-specific arguments.
 
 > --min_counts: List[int], default=None
 
