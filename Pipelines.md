@@ -80,6 +80,10 @@ Only includes counts above the minimum for each order when computing the percent
 
 Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
 
+> --omit_unk: bool, default=False
+
+Whether to omit the log-probability associated with an <UNK> token when computing the estimated log-probability of the sentence.
+
 > --disable_tqdm: bool, default=False
 
 Disables the progress bar. Recommended if the log is being saved (like on OpenMind).
@@ -156,6 +160,14 @@ CSV File to save the extended sentences to.
 
 Number of words to make each sentence.
 
+> --preferred_order: int, default=None
+
+The order to use for the next-token conditional distribution. If none, will use the largest in the model that does not exceed the length of the current ngram plus one (for the new token).
+
+> --flexible_order: bool, default=True
+
+Determines the behavior when the conditional distribution contains no next tokens. If true, will progressively try lower orders in the model. If false, will stop and return \<FILLER> for the remaining tokens to add.
+
 > --min_prob: float, default=0.0
 
 Will only consider adding tokens with conditional probability above or equal to this value.
@@ -187,3 +199,7 @@ Only includes counts above the minimum for each order when computing the percent
 > --chop_percent: float, default=0.0
 
 Removes this percent of the least frequent ngrams before computing the percentiles (part of the analysis). This is not as a decimal, so 5.0 corresponds to 5%.
+
+> --omit_unk: bool, default=False
+
+Whether to omit the log-probability associated with an <UNK> token when computing the estimated log-probability of the sentence (part of the analysis).
