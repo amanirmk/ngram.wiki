@@ -249,7 +249,7 @@ The order to use for the conditional distribution. If none, will use the largest
 
 > flexible_order: bool, default=True
 
-Determines the behavior when the conditional distribution contains no next tokens. If true, will progressively try lower orders in the model. If false, will stop and return <FILLER> for the remaining tokens to add.
+Determines the behavior when the conditional distribution contains no next tokens. If true, will progressively try lower orders in the model. If false, will stop and return \<FILLER> for the remaining tokens to add.
 
 > min_prob: float, default=0.0
 
