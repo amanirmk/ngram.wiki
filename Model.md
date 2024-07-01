@@ -212,7 +212,7 @@ The ngram of text.
 ***
 
 ```
-estimate_logprob(ngram, alpha=0.4) -> float
+estimate_logprob(ngram, alpha=0.4, omit_unk=False) -> float
 ```
 Estimates the log probability of the full ngram using logprobs_per_token with stupid backoff.
 
@@ -223,6 +223,10 @@ The ngram of text.
 > alpha: float, default=0.4
 
 The discount factor for using lower orders. The default value of 0.4 comes from the original Google paper (Brants et al., 2007).
+
+> omit_unk: bool, default=False
+
+Whether to omit the log-probability associated with an \<UNK> token. If true, the token will have prob=1 and logprob=0. If false, and the model does not have any \<UNK> tokens, then the token will have prob=0 and logprob=-inf.
 
 ***
 
